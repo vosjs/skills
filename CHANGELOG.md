@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.2](https://github.com/vosjs/skills/compare/v0.33.1...v0.33.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* a recipe decides the work, never the machine ([#123](https://github.com/vosjs/skills/issues/123)) ([6c2cc63](https://github.com/vosjs/skills/commit/6c2cc63fef65a0d5c9b44833deadda246c841785))
+
 ## [0.33.1](https://github.com/vosjs/skills/compare/v0.33.0...v0.33.1) (2026-11-28)
 
 

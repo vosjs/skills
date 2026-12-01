@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/vosjs/skills/compare/v0.33.2...v0.34.0) (2026-12-01)
+
+
+### Features
+
+* after a push, wait for the owner's notes and answer each ([#125](https://github.com/vosjs/skills/issues/125)) ([a6d33b1](https://github.com/vosjs/skills/commit/a6d33b11048b6fd6ce83b8bd5dee8686437755ff))
+
 ## [0.33.2](https://github.com/vosjs/skills/compare/v0.33.1...v0.33.2) (2026-11-29)
 
 

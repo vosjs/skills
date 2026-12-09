@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.1](https://github.com/vosjs/skills/compare/v0.35.0...v0.35.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* a Screen Recording grant applies when the app next starts ([#129](https://github.com/vosjs/skills/issues/129)) ([43197f0](https://github.com/vosjs/skills/commit/43197f093a26e4bb478d0fa14552657b673adb5a))
+
 ## [0.35.0](https://github.com/vosjs/skills/compare/v0.34.0...v0.35.0) (2026-12-09)
 
 

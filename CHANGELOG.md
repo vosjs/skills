@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.1](https://github.com/vosjs/skills/compare/v0.36.0...v0.36.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* a strict take stops at the first skipped step ([#133](https://github.com/vosjs/skills/issues/133)) ([ffa86cb](https://github.com/vosjs/skills/commit/ffa86cbcdd3122ab8f08ab0b9f98412f117ab87d))
+
 ## [0.36.0](https://github.com/vosjs/skills/compare/v0.35.1...v0.36.0) (2026-12-09)
 
 

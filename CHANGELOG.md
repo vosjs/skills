@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/vosjs/skills/compare/v0.34.0...v0.35.0) (2026-12-09)
+
+
+### Features
+
+* a mask that fills, a take finished with vos encode, and what a re-join did not take ([#127](https://github.com/vosjs/skills/issues/127)) ([587ef13](https://github.com/vosjs/skills/commit/587ef136d37b61d08ba62c2ff75327d1b55cb9a0))
+
 ## [0.34.0](https://github.com/vosjs/skills/compare/v0.33.2...v0.34.0) (2026-12-01)
 
 

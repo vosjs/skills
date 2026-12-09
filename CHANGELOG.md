@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/vosjs/skills/compare/v0.35.1...v0.36.0) (2026-12-09)
+
+
+### Features
+
+* aim a zoom with vos zoom, find a video with vos list, and a layer that rides its element ([#131](https://github.com/vosjs/skills/issues/131)) ([3e5b65e](https://github.com/vosjs/skills/commit/3e5b65e8e8be906617ea80650ee31c49804e92bd))
+
 ## [0.35.1](https://github.com/vosjs/skills/compare/v0.35.0...v0.35.1) (2026-12-09)
 
 

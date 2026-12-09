@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/vosjs/skills/compare/v0.36.1...v0.37.0) (2026-12-09)
+
+
+### Features
+
+* the browser bar's address follows the page ([#135](https://github.com/vosjs/skills/issues/135)) ([e4760f1](https://github.com/vosjs/skills/commit/e4760f141b09fefa91a89596efe605ba93f6c68a))
+
 ## [0.36.1](https://github.com/vosjs/skills/compare/v0.36.0...v0.36.1) (2026-12-09)
 
 

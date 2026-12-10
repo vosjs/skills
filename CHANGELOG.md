@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/vosjs/skills/compare/v0.37.0...v0.38.0) (2026-12-10)
+
+
+### Features
+
+* a new take's motion blur, and a series that keeps its seed's ([#137](https://github.com/vosjs/skills/issues/137)) ([5bafa0b](https://github.com/vosjs/skills/commit/5bafa0b5029670b43d3bbef6445aa20631465411))
+
 ## [0.37.0](https://github.com/vosjs/skills/compare/v0.36.1...v0.37.0) (2026-12-09)
 
 

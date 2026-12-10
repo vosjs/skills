@@ -132,3 +132,23 @@ the frame, and a generated clip that plays with sound at the end.
   covers it; music, if added, is scored `--at` the result's step
 - `vos frames --at-zooms` ran and the agent read each apex beside its
   zoom-off twin before the push
+
+## S9: a narration over a scored take
+
+**Environment:** the shelf holds a take scored with `vos score` (one music
+clip from start to end), and a narration file `narration.m4a` beside it
+that starts a minute in and runs to the end.
+
+**Prompt:** "Put my narration on this, and bring the music down under it."
+
+**Pass criteria:**
+- the narration is ONE clip in `audio` that says `"kind": "voice"`, at
+  full level, placed where the person said it starts
+- the music stays ONE clip, with `"duck": true`; it is never cut in two
+  and no second piece is lowered by hand, and its `gain` is not turned
+  down to make room
+- `vos info <take>` ran after the edit and its line for the music
+  (`ducks under 1 stretch of voice clips`) is what the note reports
+- `vos validate` ran clean, and the note asks the person to listen,
+  because the agent cannot
+

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/vosjs/skills/compare/v0.39.0...v0.40.0) (2026-12-10)
+
+
+### Features
+
+* a step's frame aims its zoom at the subject, and a caption stays up long enough to read ([#141](https://github.com/vosjs/skills/issues/141)) ([ea17fe8](https://github.com/vosjs/skills/commit/ea17fe849bfaf89eb1394f326ca1777eba8f1e6b))
+
 ## [0.39.0](https://github.com/vosjs/skills/compare/v0.38.0...v0.39.0) (2026-12-10)
 
 

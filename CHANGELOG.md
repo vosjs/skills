@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/vosjs/skills/compare/v0.38.0...v0.39.0) (2026-12-10)
+
+
+### Features
+
+* a sound says its kind, and music ducks under a voice as one clip ([#139](https://github.com/vosjs/skills/issues/139)) ([cdda6c7](https://github.com/vosjs/skills/commit/cdda6c76e9bbd5049ab2acebdd5d3c436ebb52ad))
+
 ## [0.38.0](https://github.com/vosjs/skills/compare/v0.37.0...v0.38.0) (2026-12-10)
 
 

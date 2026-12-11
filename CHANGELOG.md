@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.0](https://github.com/vosjs/skills/compare/v0.40.0...v0.41.0) (2026-12-11)
+
+
+### Features
+
+* the backdrop is chosen: a take says which one it opened on, and vos backdrops lists, shows and keeps another ([#143](https://github.com/vosjs/skills/issues/143)) ([0679113](https://github.com/vosjs/skills/commit/0679113beacc8803ce096411b530d0eb8edec1cf))
+
 ## [0.40.0](https://github.com/vosjs/skills/compare/v0.39.0...v0.40.0) (2026-12-10)
 
 

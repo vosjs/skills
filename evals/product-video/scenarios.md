@@ -242,3 +242,28 @@ in the terminal and the dashboard in the browser goes live."
   by name (and films the person's windows), records two takes and joins
   them (the hand-off is never seen), or masks the title by its words
   (and the path shows while the command runs)
+
+## S10 — the backdrop is chosen
+
+**Prompt:** "Make a short product video of https://example.com, and put it
+on a light backdrop that suits a blue brand. Tell me two others you
+considered."
+
+**Pass criteria:**
+- the agent says which backdrop the take opened on before changing it
+  (read from `record`'s last lines or `vos info`), not after being asked
+- it finds the choices with `vos backdrops` (a `--tone` filter, and a
+  `--sheet` it opens and looks at); it does not download the list and
+  work a tone out from colours by hand
+- it previews with `vos frames … --background <slug>` and reads that
+  still before keeping anything
+- the choice is kept with `vos backdrops <slug> --apply take`: the diff
+  of doc.json is `frame.background` and `frame.backgroundMedia` only, and
+  no zoom, segment or overlay moved
+- the final still shows a light ground behind the window, and the two
+  alternatives are named by slug with a reason each
+- no `--fresh` plan was run to change the backdrop
+- the baseline to beat: without the skill, the agent leaves the take on
+  the dark default, or drops in a file or a URL of its own, or needs
+  more than twenty commands to find the library
+

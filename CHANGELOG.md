@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.0](https://github.com/vosjs/skills/compare/v0.41.0...v0.42.0) (2026-12-14)
+
+
+### Features
+
+* a push names the model that made it ([#145](https://github.com/vosjs/skills/issues/145)) ([4c78142](https://github.com/vosjs/skills/commit/4c78142099272f0baa8504b527dcf7fc2914633f))
+
 ## [0.41.0](https://github.com/vosjs/skills/compare/v0.40.0...v0.41.0) (2026-12-11)
 
 

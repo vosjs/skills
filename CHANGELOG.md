@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.0](https://github.com/vosjs/skills/compare/v0.42.0...v0.43.0) (2026-12-17)
+
+
+### Features
+
+* guide website demos from capture through playback review ([#147](https://github.com/vosjs/skills/issues/147)) ([229ac33](https://github.com/vosjs/skills/commit/229ac33d7ccd0f6ced00559c7f70aa690d39f691))
+
 ## [0.42.0](https://github.com/vosjs/skills/compare/v0.41.0...v0.42.0) (2026-12-14)
 
 

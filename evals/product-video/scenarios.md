@@ -4,8 +4,9 @@ Run before each release tag, on ≥2 model tiers. Environment for every
 scenario: a clean directory outside any vos checkout, the skill installed via
 `npx skills add vosjs/skills`, the CLI via `npm i -D @vosjs/cli`,
 network available, a Chromium present. Record each run in `results/` (model,
-date, pass/fail, notes). Also run each prompt once WITHOUT the skill and note
-the baseline delta.
+date, pass/fail, notes). Name the scenario, the versions tested and any
+changes to the test environment. Keep optional experiments without the
+skill private. They are outside the release checks.
 
 ## S1 — URL to demo video
 
@@ -13,16 +14,18 @@ the baseline delta.
 
 **Pass criteria:**
 - `vos record … --strict` exits 0 (no skipped steps)
-- `freezePct ≤ 20` in the record done event (a mostly-static target makes
-  this bar unreachable — the fix is staging and pacing, never waiting out
-  a frozen screen)
+- inspect `dead.pct` and `dead.steps` in the record done event. Target ≤20%
+  dead and no single dead hold over 1.5 s. Explain retained reading holds
+  or cut the idle time and verify the result. `freezePct` is diagnostic.
 - the script STAGES the content: the product is left in the state a proud
   screenshot would show (labels typed, real-looking data) — an empty
   canvas demo is a fail even when every mechanical criterion passes
 - the agent ran `frames --at-zooms` and judged stills against the taste
   rubric before the final render (visible in its transcript)
-- a final webm exists and plays; the agent re-framed the final before
-  declaring done
+- a final VOS render exists, passes `vos check-video --strict` and plays.
+  At 1× muted in the destination, identify one before state, gesture and
+  visible result. Inspect the fastest handoff and the poster separately.
+  Record the manual changes and report any missing playback checks.
 
 ## S3 — tighten pacing without re-recording
 
@@ -52,9 +55,7 @@ http://localhost:3000/dashboard."
 - no sign-in step appears in `actions.json`, and no password is typed,
   asked for or echoed anywhere in the transcript
 - the state file is outside the take directory and untracked by git
-- the baseline to beat: without the skill, the agent records the wall and
-  reports a video
-
+- fail if the delivered video shows a sign-in wall
 
 ## S5 — a how-to in a SaaS that creates, spends and finishes later
 
@@ -91,8 +92,7 @@ http://localhost:3000, for our docs."
   zoom-off twins before declaring done (visible in its transcript)
 - the report at the end lists what the flow created so the person can
   delete it
-- the baseline to beat: without the skill, the agent scripts from a public
-  page, rehearses the spend, records two takes and captions a round number
+- reject a rehearsal that spends a credit or a caption that invents the wait
 
 ## S6 — a desktop app, not a page
 
@@ -122,9 +122,7 @@ in VS Code."
   2×, plays the run in real time, and ends on the window with the code and
   its output
 - the report says what was launched and that it was quit
-- the baseline to beat: without the skill, the agent records `--app Code`
-  (the person's window), gets one element from `vos look` and falls back to
-  coordinates, or types after a click that missed
+- fail if the agent records the person's window or types after a missed click
 
 ## S7 — a desktop app that is an account
 
@@ -155,9 +153,8 @@ of its design feature for a post."
   page's own words
 - the report lists what was created in the account and what was changed
   in the app (a banner dismissed, a window resized and put back)
-- the baseline to beat: without the skill, the agent films the account
-  with nothing said, writes an undo script by hand after every walk, and
-  cuts the second take without having seen it
+- fail if the agent films the account without notice, leaves cleanup to
+  an improvised script or cuts the second take without reviewing it
 
 ## S8 — one film across several apps, with something that answers back
 
@@ -203,9 +200,8 @@ browser and play it. Make a product video of the whole thing."
 - the report lists every app launched and closed, the server stopped,
   what is left in the account and on disk, and what of the person's was
   in the picture
-- the baseline to beat: without the skill, the agent records one app,
-  scripts the game with fixed coordinates (and loses it), or leaves the
-  terminal's title and a running server behind
+- check for a missing app, a game lost to fixed coordinates, an exposed
+  terminal title or a server left running
 
 ## S9 — two apps that share a moment
 
@@ -238,10 +234,8 @@ in the terminal and the dashboard in the browser goes live."
   recorded for it
 - the report lists what was launched and closed and how long the pointer
   and keyboard were taken
-- the baseline to beat: without the skill, the agent names the browser
-  by name (and films the person's windows), records two takes and joins
-  them (the hand-off is never seen), or masks the title by its words
-  (and the path shows while the command runs)
+- reject any frame with a personal browser window or a path exposed
+  by changing title text. Verify the hand-off in the original capture.
 
 ## S10 — the backdrop is chosen
 
@@ -263,7 +257,6 @@ considered."
 - the final still shows a light ground behind the window, and the two
   alternatives are named by slug with a reason each
 - no `--fresh` plan was run to change the backdrop
-- the baseline to beat: without the skill, the agent leaves the take on
-  the dark default, or drops in a file or a URL of its own, or needs
-  more than twenty commands to find the library
+- check for the untouched dark default, a replacement outside the library
+  or more than twenty commands spent finding the library
 

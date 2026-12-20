@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.44.0](https://github.com/vosjs/skills/compare/v0.43.0...v0.44.0) (2026-12-20)
+
+
+### Features
+
+* guide recording and editing with project examples and gesture review ([#149](https://github.com/vosjs/skills/issues/149)) ([b855381](https://github.com/vosjs/skills/commit/b8553813f561770da6bdd9bad7d729730cadc5c0))
+
 ## [0.43.0](https://github.com/vosjs/skills/compare/v0.42.0...v0.43.0) (2026-12-17)
 
 

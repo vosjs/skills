@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.0](https://github.com/vosjs/skills/compare/v0.44.0...v0.45.0) (2026-12-24)
+
+
+### Features
+
+* draw an image as code with the vos-image skill ([#151](https://github.com/vosjs/skills/issues/151)) ([529ecdd](https://github.com/vosjs/skills/commit/529ecdd7c15485abebb101e8dba870c33a3024cf))
+
 ## [0.44.0](https://github.com/vosjs/skills/compare/v0.43.0...v0.44.0) (2026-12-20)
 
 

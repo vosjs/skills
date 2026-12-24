@@ -23,7 +23,8 @@
         "vos-remix",
         "vos-port",
         "vos-authoring",
-        "vos-score"
+        "vos-score",
+        "vos-picture"
       ]
     }
   ]

@@ -92,6 +92,7 @@ Record a demo video of this app with vosso. The steps are at https://vos.so/agen
 | [`vos-remix`](skills/vos-remix/SKILL.md) | Remix a program from the gallery and push it back as your own versions. |
 | [`vos-port`](skills/vos-port/SKILL.md) | Port a Remotion or HyperFrames video into vos, with its words and colours as knobs. |
 | [`vos-score`](skills/vos-score/SKILL.md) | Compose an original score, written as code and locked to the program's beat. |
+| [`vos-picture`](skills/vos-picture/SKILL.md) | Draw a picture as code: a poster, a print or an illustration that renders at any size and can become a loop. |
 
 Each `SKILL.md` lists what it needs: usually `@vosjs/cli` and a Chromium, sometimes ffmpeg or a vos.so key.
 
@@ -110,7 +111,7 @@ Each `SKILL.md` lists what it needs: usually `@vosjs/cli` and a Chromium, someti
 - A `SessionStart` hook: in a repo whose `media/` holds a demo (`actions.json`, the cut `doc.json`, the tracked `vos.json`), one line of context says what the demo is, where it lives on vos.so, and the commands that re-record it.
 - A `Stop` hook: when a session edited a file the demo's click script touches, one line says so and gives the re-record command. It never blocks.
 
-Both hooks are plain Node with no dependencies (`scripts/`), silent in a repo without `media/`, and tested by `node --test evals/plugin`. The same ten skills are packaged for Codex (`.codex-plugin/`) and Cursor (`.cursor-plugin/`), without the hooks.
+Both hooks are plain Node with no dependencies (`scripts/`), silent in a repo without `media/`, and tested by `node --test evals/plugin`. The same eleven skills are packaged for Codex (`.codex-plugin/`) and Cursor (`.cursor-plugin/`), without the hooks.
 
 </details>
 

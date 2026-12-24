@@ -33,6 +33,7 @@
     "./skills/vos-remix",
     "./skills/vos-port",
     "./skills/vos-authoring",
-    "./skills/vos-score"
+    "./skills/vos-score",
+    "./skills/vos-image"
   ]
 }

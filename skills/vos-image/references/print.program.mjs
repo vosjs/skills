@@ -1,4 +1,4 @@
-// A picture as a vos program: a two-ink print, painted with Canvas 2D.
+// An image as a vos program: a two-ink print, painted with Canvas 2D.
 // Everything the painting needs lives INSIDE createContent, because each
 // function travels to the page as a string, without the module around it.
 export default {
@@ -17,7 +17,7 @@ export default {
     const d = ctx.data || {}
 
     const paint = () => {
-      // Design units: the picture is composed on a 1200 x 1500 sheet and
+      // Design units: the image is composed on a 1200 x 1500 sheet and
       // scaled to whatever frame it is rendered in, so a larger render is
       // sharper, never a blown-up small one.
       const DW = 1200
@@ -33,7 +33,7 @@ export default {
         g.scale(k, k)
         return [c, g]
       }
-      // A seeded generator: the same seed is the same picture on every machine.
+      // A seeded generator: the same seed is the same image on every machine.
       let s = (d.seed || 7) * 2654435761
       const rnd = () => {
         s |= 0

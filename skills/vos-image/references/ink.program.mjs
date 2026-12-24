@@ -1,4 +1,4 @@
-// A picture as a vos program: one fragment shader paints the whole frame.
+// An image as a vos program: one fragment shader paints the whole frame.
 // At time 0 it is a still; the same file is a loop, because the only thing
 // that reads time is the slow drift of the ink.
 export default {
@@ -21,8 +21,8 @@ export default {
       'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
       '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }',
       'float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++){ s += a * noise(p); p = p * 2.03 + 17.0; a *= 0.5; } return s; }',
-      // The picture, as a function of a point on the sheet (y up, 0..1 across the short side).
-      'vec3 picture(vec2 uv){',
+      // The image, as a function of a point on the sheet (y up, 0..1 across the short side).
+      'vec3 paint(vec2 uv){',
       '  float loop = 6.2831853 * uT / 8.0;',
       '  vec2 drift = 0.08 * vec2(cos(loop), sin(loop));',
       '  vec2 p = uv * 2.6 + uSeed * 9.7;',
@@ -36,7 +36,7 @@ export default {
       '  vec3 c = vec3(0.0);',
       '  for (int i = 0; i < 4; i++){',
       '    vec2 o = vec2(mod(float(i), 2.0), floor(float(i) / 2.0)) * 0.5 + 0.25;',
-      '    c += picture((gl_FragCoord.xy + o - 0.5) / uRes.x);',
+      '    c += paint((gl_FragCoord.xy + o - 0.5) / uRes.x);',
       '  }',
       '  c *= 0.25;',
       // Grain per device pixel, still: it belongs to the paper, not the ink.

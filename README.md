@@ -92,7 +92,7 @@ Record a demo video of this app with vosso. The steps are at https://vos.so/agen
 | [`vos-remix`](skills/vos-remix/SKILL.md) | Remix a program from the gallery and push it back as your own versions. |
 | [`vos-port`](skills/vos-port/SKILL.md) | Port a Remotion or HyperFrames video into vos, with its words and colours as knobs. |
 | [`vos-score`](skills/vos-score/SKILL.md) | Compose an original score, written as code and locked to the program's beat. |
-| [`vos-picture`](skills/vos-picture/SKILL.md) | Draw a picture as code: a poster, a print or an illustration that renders at any size and can become a loop. |
+| [`vos-image`](skills/vos-image/SKILL.md) | Draw an image as code: a poster, a print or an illustration that renders at any size and can become a loop. |
 
 Each `SKILL.md` lists what it needs: usually `@vosjs/cli` and a Chromium, sometimes ffmpeg or a vos.so key.
 

@@ -1,13 +1,13 @@
 ---
-name: vos-picture
-description: Draw a picture as code. The picture is a vos program whose one frame is the work (a poster, an illustration, a print, a cover, a wallpaper, a shader painting), painted with Canvas 2D or a fragment shader, written to a PNG with `vos render`, and made good by rendering it, looking at it and revising. No image model is involved, so the picture is deterministic, editable by a number and can become a loop from the same file. Covers which styles code can hold and which it cannot, the two ways to paint, the look-and-revise loop, and what gives a code-made picture away. Use when asked to make, draw or generate an image, illustration, poster, artwork, cover or wallpaper with code or with vos, to make generative or procedural art, or to turn such a picture into a loop.
+name: vos-image
+description: Draw an image as code. The image is a vos program whose one frame is the work (a poster, an illustration, a print, a cover, a wallpaper, a shader painting), painted with Canvas 2D or a fragment shader, written to a PNG with `vos render`, and made good by rendering it, looking at it and revising. No image model is involved, so the image is deterministic, editable by a number and can become a loop from the same file. Covers which styles code can hold and which it cannot, the two ways to paint, the look-and-revise loop, and what gives a code-made image away. Use when asked to make, draw or generate an image, illustration, poster, artwork, cover or wallpaper with code or with vos, to make generative or procedural art, or to turn such an image into a loop.
 license: MIT
 ---
 
-# Draw a picture as code
+# Draw an image as code
 
 A vos program does not have to move. One written to be looked at as a
-single frame is a picture: `vos render picture/config.json poster.png`
+single frame is an image: `vos render image/config.json poster.png`
 writes it, the same file renders at any size, a number changes it, and
 giving one thing in it a reason to move makes it a loop.
 
@@ -17,7 +17,7 @@ wrong, fix, render again.
 
 Needs `@vosjs/cli` (`npm i -D @vosjs/cli`) and a Chromium (`npx vos doctor`
 says whether one is there). `vos render --help` lists `out.png` on a CLI
-that writes pictures; update one that does not.
+that writes images; update one that does not.
 
 ## Say what code cannot draw, before you start
 
@@ -41,7 +41,7 @@ thing on the left (the same subject as a linocut, a poster, a paper cut).
 A stylised animal reads well; an anatomical one does not. Never hand over a
 weak imitation of a photograph without saying it is one.
 
-## Decide the picture before any code
+## Decide the image before any code
 
 Write five lines first, and keep them at the top of the program:
 
@@ -49,8 +49,8 @@ Write five lines first, and keep them at the top of the program:
    the side it faces or moves toward.
 2. **The medium**, exactly: "two-colour risograph on cream stock", never
    "retro". The medium decides every mark that follows.
-3. **Three values**: what is lightest, what is darkest, what is between. A
-   picture that reads as a thumbnail in grey reads at any size.
+3. **Three values**: what is lightest, what is darkest, what is between. An
+   image that reads as a thumbnail in grey reads at any size.
 4. **The palette**: two to five colours, named as data. A print has as many
    colours as it has inks, plus the paper.
 5. **One detail that tells a story**: the letter in the pocket, the cat in
@@ -58,9 +58,9 @@ Write five lines first, and keep them at the top of the program:
 
 ## Two ways to paint
 
-**Canvas 2D, for anything drawn or printed** (most pictures). Paint on an
+**Canvas 2D, for anything drawn or printed** (most images). Paint on an
 ordinary 2D canvas inside `createContent` and hand it to the frame as a
-texture. `references/print.program.mjs` is a whole working picture to start
+texture. `references/print.program.mjs` is a whole working image to start
 from: a two-ink print with a plate per ink, specks knocked out of the ink,
 misregistration, paper tooth, and its inks and seed as knobs.
 
@@ -73,10 +73,10 @@ Both are written as real functions in `program.mjs` and built into the
 config the engine runs:
 
 ```bash
-cp <this skill>/references/print.program.mjs picture/program.mjs
-vos build picture/program.mjs          # → picture/config.json
-vos check picture/config.json          # schema, syntax, compile, determinism lints
-vos render picture/config.json v1.png  # the frame at time 0, the pixels exactly
+cp <this skill>/references/print.program.mjs image/program.mjs
+vos build image/program.mjs          # → image/config.json
+vos check image/config.json          # schema, syntax, compile, determinism lints
+vos render image/config.json v1.png  # the frame at time 0, the pixels exactly
 ```
 
 Rules both examples keep, each one a trap when broken:
@@ -85,29 +85,29 @@ Rules both examples keep, each one a trap when broken:
   travels to the page as a string, without the module around it, so a
   helper or a constant declared at the top of the file does not exist when
   it runs. `vos build` refuses the read and names the line.
-- **Seed your own randomness.** `Math.random()` makes a different picture
+- **Seed your own randomness.** `Math.random()` makes a different image
   each render, and `vos check` fails the program for it. Carry a small seeded generator (the
   examples have one) and take the seed from `ctx.data`.
 - **Compose in design units and scale to the frame.** Decide the sheet
   once (1200 x 1500), read the frame from
   `ctx.resolution.drawingBufferWidth`, and scale the 2D context by their
-  ratio. Then `--width 2400` renders a sharper picture, never an enlarged
+  ratio. Then `--width 2400` renders a sharper image, never an enlarged
   one. What is measured in device pixels stays in device pixels: a
   `filter: blur(…px)`, a `getImageData` loop, an offset passed to
   `drawImage` after the transform is reset. Multiply those by the scale.
 - **Declare the shape.** `size: { width, height }` in the program is the
-  picture's format. `duration: 1` and an empty timeline are enough for a
-  picture that does not move.
+  image's format. `duration: 1` and an empty timeline are enough for an
+  image that does not move.
 - **Pass painted colours through untouched.** A 2D canvas already holds
   display colours: `texture.colorSpace = THREE.NoColorSpace` on a plain
   `ShaderMaterial` that samples it, as the example does. A colour handed to
   a shader as a uniform goes through `convertLinearToSRGB()` for the same
-  reason. Skip either and the whole picture comes out lighter or darker
+  reason. Skip either and the whole image comes out lighter or darker
   than you painted it.
 
 ## Build it the way the medium is made
 
-A convincing picture is layered in the order the real thing is made, and
+A convincing image is layered in the order the real thing is made, and
 each layer gets what the real process does to it:
 
 - **Print**: paper first, then one plate per ink, each plate a sheet of its
@@ -136,7 +136,7 @@ flat fill from reading as a fill.
 One render is a first draft and looks like one. Plan on six to ten rounds.
 
 1. Render to a numbered file (`v1.png`, `v2.png`, …) and keep them all.
-2. **Look at the whole picture, small.** Does it read in one glance? Is
+2. **Look at the whole image, small.** Does it read in one glance? Is
    the subject the first thing seen? Do the three values hold?
 3. **Look at it at full size, in pieces.** Render at twice the size or
    crop four regions, and read edges, textures and the places where two
@@ -150,10 +150,10 @@ Stop when a round changes only finish. If round three has the same worst
 thing as round one, the approach is wrong, not the parameters: change how
 that part is drawn.
 
-Looking is the step that gets skipped and the only one that matters. A
-picture you did not open is not checked, whatever the program says.
+Looking is the step that gets skipped and the only one that matters. An
+image you did not open is not checked, whatever the program says.
 
-## What gives a code-made picture away
+## What gives a code-made image away
 
 Nearly every tell is the same one: evenness. Go down this list on every
 round after the third.
@@ -174,8 +174,8 @@ round after the third.
 ## Knobs, sizes and the loop
 
 - **Knobs.** Put the palette, the seed and one mood in `data` with a
-  `params` entry each, and read them from `ctx.data` where the picture is
-  painted. The person retunes the picture without the code, and
+  `params` entry each, and read them from `ctx.data` where the image is
+  painted. The person retunes the image without the code, and
   `vos render … --set data.seed=31 --set data.ink=#2d4a3e` tries a variant
   from the command line. The vos-authoring skill has the knob reference.
 - **Sizes.** The program's `size` is the default. One of `--width` or
@@ -199,5 +199,5 @@ which knobs change it. Say what you would still fix: the person will see
 it anyway.
 
 Put it on vos.so only when asked, and as a loop: a hosted program is
-played, so a picture that does not move is a one-second video there. The
+played, so an image that does not move is a one-second video there. The
 vos-authoring skill has the push.

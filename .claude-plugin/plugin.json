@@ -34,6 +34,6 @@
     "./skills/vos-port",
     "./skills/vos-authoring",
     "./skills/vos-score",
-    "./skills/vos-picture"
+    "./skills/vos-image"
   ]
 }

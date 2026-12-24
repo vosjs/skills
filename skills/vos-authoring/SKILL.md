@@ -12,8 +12,8 @@ into Three.js + GSAP-dialect animations on the vos engine
 the render: a config produces the same frames on every machine.
 
 A program meant to be looked at as ONE frame (a poster, an illustration, a
-print) is the vos-picture skill's: it has the painting methods and the
-look-and-revise loop a picture needs.
+print) is the vos-image skill's: it has the painting methods and the
+look-and-revise loop an image needs.
 
 ## Workflow
 

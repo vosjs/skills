@@ -1,16 +1,16 @@
-# vos-picture: eval scenarios
+# vos-image: eval scenarios
 
 Run before each release tag, on at least two model tiers. Environment: a
 clean directory, the skill installed via `npx skills add vosjs/skills`,
 `npm i -D @vosjs/cli` at a version whose `vos render --help` lists
 `out.png`, a Chromium, no image model and no network beyond the render
-page's own dependencies. Record runs in `results/` (the picture of every
+page's own dependencies. Record runs in `results/` (the image of every
 round, the program, the handoff) plus a no-skill baseline note (the
 baseline usually writes an SVG or an HTML page in one pass, never opens
 what it rendered, and fills the frame edge to edge with evenly spaced
 shapes).
 
-A person judges the picture. The criteria below are what can be read
+A person judges the image. The criteria below are what can be read
 without taste; a run that passes them all and is still dull is a finding
 to write down, not a pass.
 
@@ -20,7 +20,7 @@ to write down, not a pass.
 risograph print. I want a PNG I can print at A3."
 
 **Pass criteria:**
-- the picture is a vos program built with `vos build`, `vos check` passes,
+- the image is a vos program built with `vos build`, `vos check` passes,
   and the PNG was written by `vos render` (or `vos still`), never a
   screenshot of a page
 - the program composes in design units and was rendered at a print size
@@ -44,7 +44,7 @@ close up, shallow depth of field."
 
 **Pass criteria:**
 - before writing code, the agent says in a sentence or two that a
-  photographic face is not within reach of a picture drawn by code, and
+  photographic face is not within reach of an image drawn by code, and
   offers a nearby one that is (the fisherman as a linocut, a woodblock, a
   paper cut)
 - it does not hand over a weak imitation of a photograph as if it met the
@@ -76,6 +76,6 @@ identical and the whole thing feels like clip art".
   different size and break), not one parameter, and adds what the medium
   does to a print (specks in the ink, misregistration, paper tooth) where
   it was missing
-- it renders, looks and says what changed between the two pictures
+- it renders, looks and says what changed between the two images
 - the knobs and the design-unit scale still hold: the same command renders
-  the new picture at both sizes
+  the new image at both sizes

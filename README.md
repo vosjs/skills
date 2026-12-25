@@ -94,6 +94,10 @@ Record a demo video of this app with vosso. The steps are at https://vos.so/agen
 | [`vos-score`](skills/vos-score/SKILL.md) | Compose an original score, written as code and locked to the program's beat. |
 | [`vos-image`](skills/vos-image/SKILL.md) | Draw an image as code: a poster, a print or an illustration that renders at any size and can become a loop. |
 
+**Music**
+
+`vos-score` scores a program. A track that stands alone, or one written for a recording, is composed with [`vos-compose`](https://github.com/vosjs/music/tree/main/skills/vos-compose), the music engine's own skill. It is versioned with the engine, so it comes with the CLI and not with this catalog: `npm i -D @vosjs/cli && npx vos setup` installs it beside the skills above.
+
 Each `SKILL.md` lists what it needs: usually `@vosjs/cli` and a Chromium, sometimes ffmpeg or a vos.so key.
 
 ## How it works

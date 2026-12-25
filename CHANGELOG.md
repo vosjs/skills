@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.0](https://github.com/vosjs/skills/compare/v0.46.0...v0.47.0) (2026-12-25)
+
+
+### Features
+
+* **vos-authoring:** a film of words takes its shape from the product, with a second worked film and a least type size ([#158](https://github.com/vosjs/skills/issues/158)) ([9b49861](https://github.com/vosjs/skills/commit/9b498617919be3100091c28aa9f497c05b123cc2))
+
 ## [0.46.0](https://github.com/vosjs/skills/compare/v0.45.1...v0.46.0) (2026-12-25)
 
 

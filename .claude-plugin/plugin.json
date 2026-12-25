@@ -1,7 +1,7 @@
 {
   "name": "vos-skills",
   "displayName": "vos: release media from the real product",
-  "description": "Agent skills for vos: your coding agent records the real product and ships the release's video from one take (the demo and its social cuts), cuts your own screen recordings from their cursor evidence, migrates existing demos into editable takes, and authors or remixes vos animation programs. Deterministic renders, JSON-editable documents. Plus /vos-skills:setup (npx vos setup, the doctor in words) and two quiet hooks: at session start, what the repo's media/ demo is and how to re-record it; at stop, when the session changed a file that demo touches.",
+  "description": "Agent skills for vos: your coding agent records the real product and ships the release's video from one take (the demo and its social cuts), cuts your own screen recordings from their cursor evidence, migrates existing demos into editable takes, authors or remixes vos films written as code, and scores them with music written as code. A track that stands alone is the vos-compose skill, which comes with the CLI (npx vos setup). Deterministic renders, JSON-editable documents. Plus /vos-skills:setup (npx vos setup, the doctor in words) and two quiet hooks: at session start, what the repo's media/ demo is and how to re-record it; at stop, when the session changed a file that demo touches.",
   "version": "0.45.1",
   "author": {
     "name": "vosjs",
@@ -21,6 +21,8 @@
     "screen-recorder",
     "animation",
     "motion-graphics",
+    "music",
+    "soundtrack",
     "vos"
   ],
   "skills": [

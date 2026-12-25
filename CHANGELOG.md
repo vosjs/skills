@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.1](https://github.com/vosjs/skills/compare/v0.45.0...v0.45.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* npx skills add installs product-video again ([#153](https://github.com/vosjs/skills/issues/153)) ([d9e6084](https://github.com/vosjs/skills/commit/d9e6084887e4850b06131a3c7d37c725868ff878))
+
 ## [0.45.0](https://github.com/vosjs/skills/compare/v0.44.0...v0.45.0) (2026-12-24)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.0](https://github.com/vosjs/skills/compare/v0.45.1...v0.46.0) (2026-12-25)
+
+
+### Features
+
+* **vos-authoring:** a film of words has a method page and a worked example, and the skill checks with the CLI alone ([#156](https://github.com/vosjs/skills/issues/156)) ([fe80d84](https://github.com/vosjs/skills/commit/fe80d84f59ec11148fffde2017f743c49606b6d8))
+
 ## [0.45.1](https://github.com/vosjs/skills/compare/v0.45.0...v0.45.1) (2026-12-25)
 
 

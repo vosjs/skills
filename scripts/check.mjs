@@ -58,6 +58,17 @@ for (const dir of skillDirs) {
     if (!fm.description || fm.description.length < 40) fail(`skills/${dir}: description missing or too short`)
     if (fm.description && fm.description.length > MAX_DESCRIPTION) fail(`skills/${dir}: description exceeds ${MAX_DESCRIPTION} chars`)
     if (!fm.license) fail(`skills/${dir}: missing license field`)
+    // A value written without quotes is YAML's plain scalar, and a plain scalar cannot hold ": " or " #"
+    // or end in ":". A strict reader (the catalog CLI behind `npx skills add`) refuses the whole
+    // frontmatter there and skips the skill without failing the install.
+    for (const [key, value] of Object.entries(fm)) {
+      if (/^(["']).*\1$/.test(value) || /^[|>]/.test(value)) continue
+      const stop = value.match(/: | #|:$/)
+      if (stop) {
+        const at = value.slice(Math.max(0, stop.index - 30), stop.index + 12)
+        fail(`skills/${dir}: frontmatter "${key}" holds "${stop[0]}" in an unquoted value (near "${at}"): a YAML reader stops there and the skill is skipped on install`)
+      }
+    }
     for (const key of CLAUDE_INTERNAL_KEYS) {
       if (key in fm) fail(`skills/${dir}: internal frontmatter key "${key}" must not ship`)
     }

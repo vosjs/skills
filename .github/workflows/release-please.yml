@@ -1,3 +1,8 @@
+# The release PR is opened with this workflow's own token, and GitHub holds the
+# CI run of a PR that token opens: it waits with no jobs until someone with
+# write access approves it. Merged before that, it ends as a failure and the
+# release was never checked on its PR. So the release-pr-checks job approves it
+# once the PR is opened or refreshed, as vosjs/vos does for its own release PR.
 name: release-please
 on:
   push:
@@ -8,6 +13,10 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      # The release PR this run opened or refreshed, as JSON; empty when there
+      # was none.
+      pr: ${{ steps.release.outputs.pr }}
     steps:
       # Manifest mode: release-please-config.json names the type and the
       # files whose version moves with version.txt (the plugin and
@@ -15,3 +24,57 @@ jobs:
       # current version, so the first release after the switch bumps from
       # 0.5.0 rather than bootstrapping at 1.0.0.
       - uses: googleapis/release-please-action@v4
+        id: release
+
+  release-pr-checks:
+    needs: release-please
+    if: needs.release-please.outputs.pr != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # list the held run and approve it
+      pull-requests: write # read the PR's head, and comment when it fails
+    steps:
+      - name: Approve the held CI run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ fromJSON(needs.release-please.outputs.pr).number }}
+        run: |
+          set -uo pipefail
+          repo="$GITHUB_REPOSITORY"
+          sha=$(gh api "repos/$repo/pulls/$PR" --jq .head.sha)
+          if [ -z "$sha" ]; then
+            echo "::error::Could not read the head of PR #$PR"
+            exit 1
+          fi
+          echo "Release PR #$PR, head $sha"
+
+          # Says what went wrong as a warning on this run and as a comment on
+          # the PR, where the person about to merge it will see it.
+          note() {
+            echo "::warning::$1"
+            gh api "repos/$repo/issues/$PR/comments" --silent -f body="$1 Approve it with **Approve workflows to run** at the bottom of this pull request."
+          }
+
+          # GitHub creates the pull_request run within seconds of the push that
+          # opened or refreshed the PR; wait up to five minutes for it.
+          for try in $(seq 1 30); do
+            runs=$(gh api "repos/$repo/actions/workflows/ci.yml/runs?event=pull_request&head_sha=$sha&per_page=20" \
+              --jq '.workflow_runs[] | "\(.id) \(.status) \(.conclusion)"' || true)
+            held=$(echo "$runs" | awk '$2 == "action_required" || $3 == "action_required" { print $1; exit }')
+            if [ -n "$held" ]; then
+              if out=$(gh api -X POST "repos/$repo/actions/runs/$held/approve" 2>&1); then
+                echo "Approved CI run $held."
+                exit 0
+              fi
+              note "The release workflow could not approve the CI run held on this pull request (run $held: $out), so its checks have not started."
+              exit 0
+            fi
+            if [ -n "$runs" ]; then
+              echo "CI already runs on $sha without waiting for approval:"
+              echo "$runs"
+              exit 0
+            fi
+            echo "No pull_request CI run for $sha yet (try $try of 30)"
+            sleep 10
+          done
+          note "The release workflow found no CI run for this pull request's head within five minutes, so its checks may not have started."

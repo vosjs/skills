@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.48.0](https://github.com/vosjs/skills/compare/v0.47.0...v0.48.0) (2026-12-26)
+
+
+### Features
+
+* the plugin installs in Codex, Gemini CLI, Antigravity and Agent Plugins clients, and every card says the three acts ([#161](https://github.com/vosjs/skills/issues/161)) ([757d833](https://github.com/vosjs/skills/commit/757d833919b4e5a98dd57671c2c9950e7ec2c4d8))
+
 ## [0.47.0](https://github.com/vosjs/skills/compare/v0.46.0...v0.47.0) (2026-12-25)
 
 

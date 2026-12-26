@@ -24,7 +24,7 @@ describe('the Claude directory folder', () => {
   })
 
   it('names no hook, tool list, server or field the directory does not take', () => {
-    const fields = ['name', 'displayName', 'description', 'version', 'author', 'homepage', 'repository', 'license', 'keywords', 'skills']
+    const fields = ['name', 'displayName', 'description', 'version', 'author', 'homepage', 'repository', 'supportUrl', 'license', 'keywords', 'skills']
     assert.deepEqual(Object.keys(manifest), fields)
     for (const [path, body] of files) {
       if (path.endsWith('SKILL.md')) assert.doesNotMatch(body.split('\n---')[0], /allowed-tools/, path)

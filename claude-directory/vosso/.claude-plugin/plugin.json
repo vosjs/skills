@@ -9,6 +9,7 @@
   },
   "homepage": "https://vos.so/agents",
   "repository": "https://github.com/vosjs/skills",
+  "supportUrl": "https://github.com/vosjs/skills/issues",
   "license": "MIT",
   "keywords": [
     "video",

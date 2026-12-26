@@ -198,6 +198,8 @@ function manifest(skills) {
     author: whole.author,
     homepage: whole.homepage,
     repository: whole.repository,
+    // The directory otherwise reads the support link out of the README's prose.
+    supportUrl: `${whole.repository}/issues`,
     license: whole.license,
     keywords: whole.keywords.filter((word) => !['music', 'soundtrack'].includes(word)),
     skills: skills.map((name) => `./skills/${name}`),
@@ -272,7 +274,8 @@ twice:
 /plugin install vos-skills@vos-skills
 \`\`\`
 
-Source and issues: https://github.com/vosjs/skills. MIT licensed.
+The source is at https://github.com/vosjs/skills and is MIT licensed. Report a
+problem at https://github.com/vosjs/skills/issues
 `
 
 /** Every file of the folder, by its path inside it. */

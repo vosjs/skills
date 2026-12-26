@@ -66,4 +66,5 @@ twice:
 /plugin install vos-skills@vos-skills
 ```
 
-Source and issues: https://github.com/vosjs/skills. MIT licensed.
+The source is at https://github.com/vosjs/skills and is MIT licensed. Report a
+problem at https://github.com/vosjs/skills/issues

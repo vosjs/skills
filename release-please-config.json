@@ -45,6 +45,11 @@
           "type": "json",
           "path": ".antigravity-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "claude-directory/vosso/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

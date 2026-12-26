@@ -1,0 +1,20 @@
+{
+  "name": "vos-skills",
+  "interface": {
+    "displayName": "vos skills"
+  },
+  "plugins": [
+    {
+      "name": "vos-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

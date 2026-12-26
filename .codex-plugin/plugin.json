@@ -1,7 +1,7 @@
 {
   "name": "vos-skills",
   "version": "0.47.0",
-  "description": "Agent skills for vos: your coding agent records the real product and ships the release's video from one take (the demo and its social cuts), cuts your own screen recordings from their cursor evidence, migrates existing demos into editable takes, authors or remixes vos films written as code, and scores them with music written as code. A track that stands alone is the vos-compose skill, which comes with the CLI (npx vos setup). Deterministic renders, JSON-editable documents.",
+  "description": "Record your real product, write a film as code, compose a track as code. vos runs no model: your agent writes it, vos renders it.",
   "author": {
     "name": "vosjs",
     "url": "https://github.com/vosjs"
@@ -27,24 +27,23 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "vos",
-    "shortDescription": "Record your real product",
-    "longDescription": "Agent skills for vos: your coding agent records the real product and ships the release's video from one take (the demo and its social cuts), cuts your own screen recordings from their cursor evidence, migrates existing demos into editable takes, authors or remixes vos films written as code, and scores them with music written as code. A track that stands alone is the vos-compose skill, which comes with the CLI (npx vos setup). Deterministic renders, JSON-editable documents.",
+    "shortDescription": "Make video and music as code",
+    "longDescription": "Record your real product, write a film as code, compose a track as code. vos runs no model: your agent writes it, vos renders it. The skills record a web app or a Mac app and cut the release's video from one take (the demo and its social cuts), cut your own screen recordings from their cursor evidence, migrate existing demos into editable takes, write or remix films as code, draw an image as code, and score a film with music written as code. A track that stands alone is the vos-compose skill, which comes with the CLI (npm i -D @vosjs/cli, then npx vos setup). Renders are deterministic and every document is editable JSON. For people who ship software and want its video and music kept current by the coding agent that already works in the repository. It needs Node and a Chromium on the machine; recording a desktop app needs macOS 14 or later.",
     "developerName": "vosso",
-    "category": "Developer Tools",
+    "category": "Creativity",
     "capabilities": [
       "Record a product demo of a web app or a Mac app",
       "Cut a screen recording into a product video",
-      "Cut a release's videos from one take",
-      "Author and remix vos animation programs"
+      "Write and remix films as code",
+      "Score a film with music written as code"
     ],
     "websiteURL": "https://vos.so/agents",
     "supportURL": "https://github.com/vosjs/skills/issues",
     "privacyPolicyURL": "https://vos.so/privacy",
-    "termsOfServiceURL": "https://vos.so/privacy",
     "defaultPrompt": [
-      "Make the launch video for this release",
-      "Record a product demo of https://example.com",
-      "Cut this screen recording into a product video"
+      "Record a demo video of this app",
+      "Write a short film about this product, as code",
+      "Compose the music for that film, as code"
     ],
     "composerIcon": "./assets/logo.png",
     "composerIconDark": "./assets/logo-dark.png",

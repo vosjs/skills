@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.49.0](https://github.com/vosjs/skills/compare/v0.48.0...v0.49.0) (2026-12-26)
+
+
+### Features
+
+* a text-only folder of the skills for Claude's plugin directory ([#163](https://github.com/vosjs/skills/issues/163)) ([37a5594](https://github.com/vosjs/skills/commit/37a559413d87b6bf2ced753d5decc856e6d8cfe7))
+
+
+### Bug Fixes
+
+* the directory listing's support link opens the issues page ([#165](https://github.com/vosjs/skills/issues/165)) ([b5ad02a](https://github.com/vosjs/skills/commit/b5ad02ad1bd45320b5177961894097cb64a16c27))
+
 ## [0.48.0](https://github.com/vosjs/skills/compare/v0.47.0...v0.48.0) (2026-12-26)
 
 

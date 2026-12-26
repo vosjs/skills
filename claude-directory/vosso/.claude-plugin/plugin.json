@@ -2,7 +2,7 @@
   "name": "vosso",
   "displayName": "vosso: video made as code",
   "description": "Record your real product, or write a film or an image as code. vosso runs no model: your agent writes it, vos renders it.",
-  "version": "0.48.0",
+  "version": "0.49.0",
   "author": {
     "name": "vosjs",
     "url": "https://github.com/vosjs"

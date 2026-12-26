@@ -2,7 +2,7 @@
   "name": "vos-skills",
   "displayName": "vos: video and music made as code",
   "description": "Record your real product, write a film as code, compose a track as code. vos runs no model: your agent writes it, vos renders it.",
-  "version": "0.48.0",
+  "version": "0.49.0",
   "author": {
     "name": "vosjs",
     "url": "https://github.com/vosjs"

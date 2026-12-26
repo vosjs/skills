@@ -58,7 +58,8 @@ Privacy policy: https://vos.so/privacy
 
 The version in the project's own marketplace adds a setup command, two
 reminders for a repository that holds a demo, and a skill that composes a
-score:
+score. Install that one or this one, not both, or Claude sees the same skills
+twice:
 
 ```text
 /plugin marketplace add vosjs/skills

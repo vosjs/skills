@@ -135,6 +135,8 @@ Both hooks are plain Node with no dependencies (`scripts/`), read the repo's `me
 
 The same eleven skills are packaged for Codex (`.codex-plugin/`, with `.agents/plugins/marketplace.json` as its catalog), Cursor (`.cursor-plugin/`), Gemini CLI (`gemini-extension.json`), Antigravity (`.antigravity-plugin/`) and any client that reads the [Agent Plugins](https://agent-plugins.org) format (`plugin.json`), without the hooks. `node scripts/codex-zip.mjs` writes the archive Codex's plugin directory takes, which holds no hooks.
 
+`claude-directory/vosso` is the folder Claude's plugin directory lists: the same skills as text alone, without the hooks, the setup command and `vos-score`, which runs Python. `node scripts/claude-directory.mjs` makes it from `skills/`.
+
 What the skills reach over the network is listed in the Claude manifest (`network.hosts`): vos.so and its asset host when you ask for a link or a hosted file, the npm registry for `@vosjs/cli`, the browser download when the machine has none, Python's package index for the two libraries `vos-score` composes with, and the hosts a render page loads its modules and an example's files from.
 
 </details>
@@ -145,7 +147,7 @@ Every skill ships eval scenarios in [`evals/`](evals/), run before each release 
 
 ## Contributing
 
-Issues and PRs welcome. Keep a `SKILL.md` under 500 lines with references one level deep, and run `node scripts/check.mjs` before pushing. A skill must match what the released CLI does: a claim the CLI can't honour is a bug. `skills/vos-port/references/elements-and-context.md` is generated: after an engine release run `node scripts/build-element-reference.mjs` (`--check` says whether it is stale) instead of editing it.
+Issues and PRs welcome. Keep a `SKILL.md` under 500 lines with references one level deep, and run `node scripts/check.mjs` before pushing. After editing a skill, run `node scripts/claude-directory.mjs` and commit what it writes. A skill must match what the released CLI does: a claim the CLI can't honour is a bug. `skills/vos-port/references/elements-and-context.md` is generated: after an engine release run `node scripts/build-element-reference.mjs` (`--check` says whether it is stale) instead of editing it.
 
 ## License
 

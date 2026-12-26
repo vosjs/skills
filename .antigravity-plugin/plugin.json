@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "vos-skills",
+  "displayName": "vos",
+  "version": "0.47.0",
+  "description": "Record your real product, write a film as code, compose a track as code. vos runs no model: your agent writes it, vos renders it.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Record a demo video of this app",
+    "Write a short film about this product, as code",
+    "Compose the music for that film, as code"
+  ],
+  "author": {
+    "name": "vosjs",
+    "url": "https://github.com/vosjs"
+  },
+  "homepage": "https://vos.so/agents",
+  "repository": "https://github.com/vosjs/skills",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "product-video",
+    "demo-video",
+    "product-demo",
+    "launch-kit",
+    "store-listing",
+    "screen-recording",
+    "screen-recorder",
+    "animation",
+    "motion-graphics",
+    "music",
+    "soundtrack",
+    "vos"
+  ]
+}

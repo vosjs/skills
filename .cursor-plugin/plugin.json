@@ -1,7 +1,7 @@
 {
   "name": "vos-skills",
   "version": "0.47.0",
-  "description": "Agent skills for vos: your coding agent records the real product and ships the release's video from one take (the demo and its social cuts), cuts your own screen recordings from their cursor evidence, migrates existing demos into editable takes, authors or remixes vos films written as code, and scores them with music written as code. A track that stands alone is the vos-compose skill, which comes with the CLI (npx vos setup). Deterministic renders, JSON-editable documents.",
+  "description": "Record your real product, write a film as code, compose a track as code. vos runs no model: your agent writes it, vos renders it.",
   "author": {
     "name": "vosjs"
   },

@@ -46,14 +46,30 @@
 npx skills add vosjs/skills
 ```
 
-Works with any agent that reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Cursor and more. Two other ways in:
+Works with any agent that reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Cursor and more. Where an agent has plugins, the same skills install as one:
 
 ```bash
-# As a Claude Code plugin
+# Claude Code
 /plugin marketplace add vosjs/skills
 /plugin install vos-skills@vos-skills
 
-# From the CLI, which carries the same skills
+# Codex: add the catalog, then install vos from the plugin list
+codex plugin marketplace add vosjs/skills
+
+# GitHub Copilot CLI
+copilot plugin marketplace add vosjs/skills
+copilot plugin install vos-skills@vos-skills
+
+# Gemini CLI
+gemini extensions install https://github.com/vosjs/skills
+
+# Antigravity
+agy plugin install https://github.com/vosjs/skills
+```
+
+Or from the CLI, which carries the same skills:
+
+```bash
 npm i -D @vosjs/cli && npx vos setup
 ```
 
@@ -111,11 +127,15 @@ Each `SKILL.md` lists what it needs: usually `@vosjs/cli` and a Chromium, someti
 
 <br>
 
-- `/vos-skills:setup` runs `npx vos setup` and reports the doctor's verdict in words.
+- `/vos-skills:setup` installs `@vosjs/cli` into the repo when it is not there, runs that copy's `vos setup` (`npx --no-install vos setup`, never a `vos` fetched for the run) and reports the doctor's verdict in words. Setup writes the skills into the agent directories it finds, installs a Chromium when the machine has no browser, and adds one marked block to `AGENTS.md` (`CLAUDE.md` when only that exists). `npx vos setup --plan` shows all of it first and `npx vos setup --remove` undoes it.
 - A `SessionStart` hook: in a repo whose `media/` holds a demo (`actions.json`, the cut `doc.json`, the tracked `vos.json`), one line of context says what the demo is, where it lives on vos.so, and the commands that re-record it.
 - A `Stop` hook: when a session edited a file the demo's click script touches, one line says so and gives the re-record command. It never blocks.
 
-Both hooks are plain Node with no dependencies (`scripts/`), silent in a repo without `media/`, and tested by `node --test evals/plugin`. The same eleven skills are packaged for Codex (`.codex-plugin/`) and Cursor (`.cursor-plugin/`), without the hooks.
+Both hooks are plain Node with no dependencies (`scripts/`), read the repo's `media/` files and, at stop, the session's own transcript for the files it edited, write nothing and send nothing, are silent in a repo without `media/`, and are tested by `node --test evals/plugin`. They are Claude Code's alone: its manifest names `hooks/claude-code.json`, and no other client is pointed at that file.
+
+The same eleven skills are packaged for Codex (`.codex-plugin/`, with `.agents/plugins/marketplace.json` as its catalog), Cursor (`.cursor-plugin/`), Gemini CLI (`gemini-extension.json`), Antigravity (`.antigravity-plugin/`) and any client that reads the [Agent Plugins](https://agent-plugins.org) format (`plugin.json`), without the hooks. `node scripts/codex-zip.mjs` writes the archive Codex's plugin directory takes, which holds no hooks.
+
+What the skills reach over the network is listed in the Claude manifest (`network.hosts`): vos.so and its asset host when you ask for a link or a hosted file, the npm registry for `@vosjs/cli`, the browser download when the machine has none, Python's package index for the two libraries `vos-score` composes with, and the hosts a render page loads its modules and an example's files from.
 
 </details>
 

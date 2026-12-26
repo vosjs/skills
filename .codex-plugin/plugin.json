@@ -1,6 +1,6 @@
 {
   "name": "vos-skills",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "description": "Record your real product, write a film as code, compose a track as code. vos runs no model: your agent writes it, vos renders it.",
   "author": {
     "name": "vosjs",
